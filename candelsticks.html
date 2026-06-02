@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Live Candlestick Chart</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            text-align: center;
+        }
+
+        #chart {
+            width: 90%;
+            height: 500px;
+            margin: 20px auto;
+            border: 1px solid #ccc;
+            background: #fff;
+        }
+
+        .controls {
+            margin: 20px;
+        }
+
+        button {
+            margin: 5px;
+            padding: 10px 15px;
+            border: none;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Live Market Candlestick Chart</h1>
+    <div class="controls">
+        <button onclick="loadData('AAPL')">Apple</button>
+        <button onclick="loadData('TSLA')">Tesla</button>
+        <button onclick="loadData('MSFT')">Microsoft</button>
+    </div>
+    <div id="chart"></div>
+
+    <!-- Load the built library -->
+    <script src="../dist/lightweight-charts.standalone.production.js"></script>
+    <script>
+        // Create chart
+        const chart = LightweightCharts.createChart(document.getElementById('chart'), {
+            width: document.getElementById('chart').clientWidth,
+            height: 500,
+            layout: {
+                background: { color: '#ffffff' },
+                textColor: '#333',
+            },
+            grid: {
+                vertLines: { color: '#eee' },
+                horzLines: { color: '#eee' },
+            },
+        });
+
+        const candleSeries = chart.addCandlestickSeries();
+
+        // Replace with your own Alpha Vantage API key
+        const API_KEY = "demo"; // get a free key at https://www.alphavantage.co/support/#api-key
+
+        async function loadData(symbol) {
+            const url = `https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol=${symbol}&apikey=${API_KEY}`;
+            const response = await fetch(url);
+            const data = await response.json();
+
+            const timeSeries = data["Time Series (Daily)"];
+            const formattedData = Object.keys(timeSeries).slice(0, 50).reverse().map(date => {
+                const day = timeSeries[date];
+                return {
+                    time: date,
+                    open: parseFloat(day["1. open"]),
+                    high: parseFloat(day["2. high"]),
+                    low: parseFloat(day["3. low"]),
+                    close: parseFloat(day["4. close"]),
+                };
+            });
+
+            candleSeries.setData(formattedData);
+        }
+
+        // Load default dataset
+        loadData("AAPL");
+
+        // Responsive resize
+        window.addEventListener('resize', () => {
+            chart.resize(document.getElementById('chart').clientWidth, 500);
+        });
+    </script>
+</body>
+
+</html>
