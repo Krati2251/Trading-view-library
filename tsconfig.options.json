@@ -3,14 +3,13 @@
 		"allowSyntheticDefaultImports": true,
 		"declaration": true,
 		"forceConsistentCasingInFileNames": true,
-		"ignoreDeprecations": "6.0",
 		"importHelpers": true,
 		"lib": [
 			"dom",
 			"es2020"
 		],
 		"module": "esnext",
-		"moduleResolution": "node",
+		"moduleResolution": "bundler",
 		"noEmitOnError": true,
 		"noFallthroughCasesInSwitch": true,
 		"noImplicitOverride": true,

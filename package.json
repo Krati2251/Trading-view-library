@@ -54,6 +54,9 @@
   "dependencies": {
     "ajv": "^8.12.0",
     "brace-expansion": "^2.0.1",
+    "cors": "~2.8.6",
+    "express": "~5.2.1",
+    "http-server": "~14.1.1",
     "lightweight-charts": "~5.2.0"
   },
   "scripts": {
@@ -91,8 +94,10 @@
     "@rollup/plugin-node-resolve": "~16.0.3",
     "@rollup/plugin-replace": "~6.0.3",
     "@rollup/plugin-terser": "~1.0.0",
+    "concurrently": "~10.0.3",
     "cross-env": "~10.1.0",
     "dts-bundle-generator": "~9.5.1",
+    "nodemon": "~3.1.14",
     "npm-run-all": "~4.1.5",
     "rollup": "~4.60.4",
     "tspc": "~1.1.2",
